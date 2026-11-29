@@ -2478,13 +2478,11 @@ async function saveProfileFromTab(){
   LSX.set("oh:profile", userProfile);
 
   // Sync to SQLite backend if reachable
-  try {
-    await fetch(`${BACKEND_BASE}/api/profile`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(userProfile)
-    });
-  } catch(e){}
+  await apiFetch("/api/profile", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(userProfile)
+  });
 
   // Recalculate transparent match scores across all loaded opportunities
   recalculateAllScores();
@@ -2532,13 +2530,11 @@ async function saveProfileFromModal(){
   userProfile.work_mode = $("#prof-mode").value || "any";
 
   LSX.set("oh:profile", userProfile);
-  try {
-    await fetch(`${BACKEND_BASE}/api/profile`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(userProfile)
-    });
-  } catch(e){}
+  await apiFetch("/api/profile", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(userProfile)
+  });
 
   closeProfileModal();
   recalculateAllScores();
@@ -2580,13 +2576,11 @@ async function submitCustomApplication(){
   applications.push(appObj);
   LSX.set("oh:applications", applications);
   
-  try {
-    await fetch(`${BACKEND_BASE}/api/applications`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(appObj)
-    });
-  } catch(e){}
+  await apiFetch("/api/applications", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(appObj)
+  });
   
   closeCustomAppModal();
   showToast(`Added '${title}' to Application Tracker!`, "📋");
@@ -3212,17 +3206,17 @@ function analyzeResumeTextManual(){
 async function executeResumeAudit(text){
   let result = null;
   // Try backend endpoint first
-  try {
-    const res = await fetch(`${BACKEND_BASE}/api/resume/parse`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, opportunities: all })
-    });
-    if(res.ok){
+  const res = await apiFetch("/api/resume/parse", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, opportunities: all })
+  });
+  if(res && res.ok){
+    try {
       const data = await res.json();
       result = data.analysis;
-    }
-  } catch(e){}
+    } catch(e){}
+  }
 
   // Fallback client-side rule extraction if offline
   if(!result){
@@ -3318,23 +3312,23 @@ async function handleAssistantSend(){
   appendAssistantMessage("user", query);
 
   // Try backend assistant endpoint
-  try {
-    const res = await fetch(`${BACKEND_BASE}/api/assistant`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        query,
-        profile: userProfile,
-        opportunities: all,
-        applications
-      })
-    });
-    if(res.ok){
+  const res = await apiFetch("/api/assistant", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query,
+      profile: userProfile,
+      opportunities: all,
+      applications
+    })
+  });
+  if(res && res.ok){
+    try {
       const data = await res.json();
       appendAssistantMessage("bot", data.reply);
       return;
-    }
-  } catch(e){}
+    } catch(e){}
+  }
 
   // Client-side fallback response
   const qLow = query.toLowerCase();
@@ -3358,15 +3352,15 @@ function appendAssistantMessage(sender, text){
 /* SEARCH & FIXTURE LOADING */
 async function loadOpportunitiesCatalog(p, statusNotice){
   let fixtures = EMBEDDED_FIXTURES;
-  try {
-    const res = await fetch(`${BACKEND_BASE}/api/fixtures`);
-    if(res.ok){
+  const res = await apiFetch("/api/fixtures");
+  if(res && res.ok){
+    try {
       const data = await res.json();
       if(data.pages && Array.isArray(data.pages) && data.pages.length){
         fixtures = data.pages;
       }
-    }
-  } catch(e){}
+    } catch(e){}
+  }
   
   const fetchedAt = new Date().toISOString();
   all = processRawPages(fixtures, p, fetchedAt, "verified");
