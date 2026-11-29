@@ -90,9 +90,18 @@ let savedOpportunities = {};
 let recentActivity = [];
 
 /* BACKEND BASE */
-/* BACKEND BASE (DETECT STATIC GITHUB PAGES VS LOCAL SERVER) */
+/* BACKEND BASE & SAFE CLIENT-SIDE API CLIENT */
 const IS_STATIC_HOST = window.location.hostname.includes("github.io") || window.location.protocol === "file:";
 const BACKEND_BASE = IS_STATIC_HOST ? null : ((window.location.protocol.startsWith("http")) ? window.location.origin : "http://127.0.0.1:5000");
+
+async function apiFetch(endpoint, options = {}){
+  if(!BACKEND_BASE) return null;
+  try {
+    return await fetch(`${BACKEND_BASE}${endpoint}`, options);
+  } catch(e){
+    return null;
+  }
+}
 
 /* LOCAL STORAGE WRAPPER */
 const LSX = {
@@ -704,8 +713,7 @@ async function saveProfileFromTab(){
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userProfile)
     });
-    } catch(e){}
-  }
+  } catch(e){}
 
   // Recalculate transparent match scores across all loaded opportunities
   recalculateAllScores();
@@ -759,8 +767,7 @@ async function saveProfileFromModal(){
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userProfile)
     });
-    } catch(e){}
-  }
+  } catch(e){}
 
   closeProfileModal();
   recalculateAllScores();
@@ -1182,15 +1189,11 @@ async function moveAppStage(appId, newStage){
   if(app){
     app.stage = newStage;
     LSX.set("oh:applications", applications);
-    if(BACKEND_BASE){
-      try {
-        await fetch(`${BACKEND_BASE}/api/applications`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(app)
-      });
-      } catch(e){}
-    }
+    await apiFetch("/api/applications", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(app)
+    });
     showToast(`Moved to ${newStage.toUpperCase()}`, "✓");
     renderTracker();
     renderDashboard();
@@ -1200,11 +1203,7 @@ async function moveAppStage(appId, newStage){
 async function deleteApplication(appId){
   applications = applications.filter(a => a.id !== appId);
   LSX.set("oh:applications", applications);
-  if(BACKEND_BASE){
-    try {
-      await fetch(`${BACKEND_BASE}/api/applications?id=${appId}`, { method: "DELETE" });
-    } catch(e){}
-  }
+  await apiFetch(`/api/applications?id=${appId}`, { method: "DELETE" });
   showToast("Application removed from tracker.", "✓");
   renderTracker();
   renderDashboard();
@@ -1627,29 +1626,29 @@ async function run(forceCatalog = false){
 
     // Check backend status
     let backendStatus = null;
-    try {
-      const statusRes = await fetch(`${BACKEND_BASE}/api/status`, { signal: AbortSignal.timeout(2000) });
-      if(statusRes.ok) backendStatus = await statusRes.json();
-    } catch(e){}
+    const statusRes = await apiFetch("/api/status", { signal: AbortSignal.timeout(2000) });
+    if(statusRes && statusRes.ok){
+      try { backendStatus = await statusRes.json(); } catch(e){}
+    }
 
     if(backendStatus && backendStatus.has_api_key && !forceCatalog){
       showToast(`Searching live web via TinyFish for '${kw}'...`, "🌐");
-      try {
-        const searchRes = await fetch(`${BACKEND_BASE}/api/search`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query: `${kw} student internship application open`, exclude_domains: BLOCK })
-        });
-        if(searchRes.ok){
+      const searchRes = await apiFetch("/api/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: `${kw} student internship application open`, exclude_domains: BLOCK })
+      });
+      if(searchRes && searchRes.ok){
+        try {
           const searchJson = await searchRes.json();
           const cand = (searchJson.results || searchJson.payload?.results || []).slice(0, 6);
           if(cand.length){
-            const fetchRes = await fetch(`${BACKEND_BASE}/api/fetch`, {
+            const fetchRes = await apiFetch("/api/fetch", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ urls: cand.map(c => c.url).filter(Boolean) })
             });
-            if(fetchRes.ok){
+            if(fetchRes && fetchRes.ok){
               const fetchJson = await fetchRes.json();
               const fetchedPages = (fetchJson.results || fetchJson.payload?.results || []);
               if(fetchedPages.length){
@@ -1668,8 +1667,8 @@ async function run(forceCatalog = false){
               }
             }
           }
-        }
-      } catch(e){}
+        } catch(e){}
+      }
     }
     
     // Client-side search & filtering across verified catalog
@@ -1717,13 +1716,13 @@ async function probeBackendStatus(){
 
   if(!BACKEND_BASE){
     dot.className = "status-dot live";
-    txt.textContent = "Verified Catalog (18 Programs Active)";
+    txt.textContent = "Verified Opportunities Network (18 Programs Active)";
     return;
   }
 
-  try {
-    const res = await fetch(`${BACKEND_BASE}/api/status`, { signal: AbortSignal.timeout(2500) });
-    if(res.ok){
+  const res = await apiFetch("/api/status", { signal: AbortSignal.timeout(2500) });
+  if(res && res.ok){
+    try {
       const data = await res.json();
       if(data.has_api_key){
         dot.className = "status-dot live";
@@ -1732,11 +1731,11 @@ async function probeBackendStatus(){
         dot.className = "status-dot live";
         txt.textContent = "Verified Network (SQLite Sync)";
       }
-    } else {
+    } catch(e){
       dot.className = "status-dot live";
       txt.textContent = "Verified Opportunities Network";
     }
-  } catch(e){
+  } else {
     dot.className = "status-dot live";
     txt.textContent = "Verified Opportunities Network";
   }
@@ -1762,19 +1761,19 @@ window.addEventListener("DOMContentLoaded", async () => {
   if(Array.isArray(sa)) applications = sa;
 
   // Sync with backend if available
-  if(BACKEND_BASE){
+  const pRes = await apiFetch("/api/profile");
+  if(pRes && pRes.ok){
     try {
-      const pRes = await fetch(`${BACKEND_BASE}/api/profile`);
-      if(pRes.ok){
-        const pData = await pRes.json();
-        if(pData.profile) userProfile = { ...userProfile, ...pData.profile };
-      }
-      const aRes = await fetch(`${BACKEND_BASE}/api/applications`);
-      if(aRes.ok){
-        const aData = await aRes.json();
-        if(Array.isArray(aData.applications) && aData.applications.length){
-          applications = aData.applications;
-        }
+      const pData = await pRes.json();
+      if(pData.profile) userProfile = { ...userProfile, ...pData.profile };
+    } catch(e){}
+  }
+  const aRes = await apiFetch("/api/applications");
+  if(aRes && aRes.ok){
+    try {
+      const aData = await aRes.json();
+      if(Array.isArray(aData.applications) && aData.applications.length){
+        applications = aData.applications;
       }
     } catch(e){}
   }
