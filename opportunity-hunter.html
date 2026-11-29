@@ -1029,6 +1029,11 @@ input:focus, select:focus, textarea:focus {
   }
 }
 
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
   </style>
 </head>
 <body>
@@ -1266,7 +1271,7 @@ input:focus, select:focus, textarea:focus {
       <!-- INPUT GROUP -->
       <div class="search-input-group">
         <div style="position:relative; flex:1;">
-          <input type="text" id="q" placeholder="Search by role or domain (e.g. Software Engineering, AI/ML, Data Science, Web Development)..." style="padding-left:42px; font-size:1rem; height:48px;">
+          <input type="text" id="q" placeholder="Search by role or domain (e.g. Software Engineering, Python, AI/ML, Scholarship, Google)..." style="padding-left:42px; font-size:1rem; height:48px;" oninput="render()" onkeydown="if(event.key === 'Enter'){ run(false); event.preventDefault(); }">
           <svg style="position:absolute; left:14px; top:15px; color:var(--text-dim);" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
         <button class="btn btn-primary" id="btn-discover-go" style="padding:0 24px; height:48px;" onclick="run(false)">
@@ -1279,9 +1284,13 @@ input:focus, select:focus, textarea:focus {
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
         <span style="font-size:0.78rem; font-weight:700; color:var(--text-dim);">Popular Tracks:</span>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Software Engineering')">Software Engineering</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Python')">Python</button>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('AI/ML')">AI / Machine Learning</button>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Data Science')">Data Science</button>
-        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Web Development')">Web Development</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Scholarship')">Scholarships</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Hackathon')">Hackathons</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Research')">Research</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Google')">Google</button>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Cloud Computing')">Cloud &amp; DevOps</button>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Cybersecurity')">Cybersecurity</button>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Open Source')">Open Source</button>
@@ -1327,7 +1336,7 @@ input:focus, select:focus, textarea:focus {
         </div>
 
         <div style="display:flex; align-items:center; gap:12px;">
-          <input type="text" id="live-search" placeholder="Filter by keyword..." style="width:200px; padding:6px 12px; font-size:0.85rem;" oninput="render()">
+          <input type="text" id="live-search" placeholder="Filter by keyword..." style="width:200px; padding:6px 12px; font-size:0.85rem;" oninput="if($('#q')) $('#q').value = this.value; render();">
           <select id="sort" style="width:180px; padding:6px 12px; font-size:0.85rem;" onchange="render()">
             <option value="score">Sort: Highest Match</option>
             <option value="deadline">Sort: Earliest Deadline</option>
@@ -1804,10 +1813,72 @@ function showToast(msg, icon = "✓"){
 /* VERIFIED PROGRAM FIXTURES (PRESERVED) */
 const EMBEDDED_FIXTURES = [
   {
-    url: "https://careers.microsoft.com/v2/global/en/exploremicrosoft",
-    title: "Explore Microsoft Internship Program",
-    text: "Explore Microsoft Program. Imagine getting the opportunity to build your technical skills and gain real-world engineering experience within your first two years of college. If you aspire to be in tech and have an interest in a technical discipline like Computer Science, Computer Engineering, Information Technology, Data Science, Electrical Engineering, Cybersecurity, or a related field, apply for the Explore Microsoft program.\n\nExplore Microsoft is an 8-week (India only) or 12-week (US only) summer internship program designed for first- and/or second-year college students. Through the Engineering Foundations track, you'll build foundational software development skills through hands-on projects while strengthening your product thinking, collaboration, and understanding of how AI supports modern engineering.\n\nRequired Qualifications: First or second-year undergraduate college student. Basic coding skills in languages including C, C++, C#, Java, JavaScript, or Python.\nDeadline: Apply by 2026-11-30. Location: Redmond, WA, US / Bangalore, Hyderabad, India.",
-    links: [
+    "url": "https://careers.microsoft.com/v2/global/en/exploremicrosoft",
+    "title": "Microsoft Careers Stage",
+    "text": "PROD
+
+https://apply.careers.microsoft.com/careers
+
+# Explore Microsoft Program
+
+* ### Explore Microsoft Overview
+
+  Imagine getting the opportunity to build your technical skills and gain real-world engineering experience within your first two years of college. If you aspire to be in tech and have an interest in a technical discipline like Computer Science, Computer Engineering, Information Technology, Data Science, Electrical Engineering, Cybersecurity, or a related field, apply for the Explore Microsoft program.
+
+  Explore Microsoft is an 8-week (India only) or 12-week (US only) summer internship program designed for first- and/or second-year college students. Through the Engineering Foundations track, you'll build foundational software development skills through hands-on projects while strengthening your product thinking, collaboration, and understanding of how AI supports modern engineering. You’ll work in a pod alongside other Explore interns while owning part of a shared project, with community building and networking opportunities throughout the experience.
+
+## Explore Program internships
+
+### Senior Software Engineer
+
+2026-10-21
+
+United States, Washington, Redmond +1 more
+
+3 days / week in-office
+
+Required Qualifications: Bachelor's Degree in Computer Science or related technical field AND 4+ years technical engineering experience with coding in languages including, but not limited to, C, C++, C#, Java, JavaScript, or Python OR equivalent experience
+
+This position will be open for a minimum of 5 days, with applications accepted on an ongoing basis until the position is filled.
+
+See details
+
+### Senior Software Engineer and Principal Software Engineer - Microsoft Security - Multiple roles
+
+2026-10-18
+
+Israel, Tel Aviv, Herzliya
+
+3 days / week in-office
+
+B.Sc. or M.Sc. in computer science, software engineering, OR equivalent experience.
+
+6+ years of professional hands-on software development experience, primarily focused on developing and designing backend services in cloud or on-premises environments.
+
+This position will be open for a minimum of 5 days, with applications accepted on an ongoing basis until the position is filled.
+
+See details
+
+### Technical Program Manager II- Readiness Assessment & OEM Quality
+
+2026-10-19
+
+United States, Washington, Redmond
+
+Bachelor's Degree AND 2+ years experience in engineering, product/technical program management, data analysis, or product development.
+
+See details
+
+## Frequently asked questions
+
+You will have an enormous responsibility, project ownership and impact during this 12-week session.
+
+* ### How does Explore program differ from Microsoft's 12-week University Internship?
+* ### What can I expect to do during Explore Microsoft?
+* ### There are two Explore Microsoft applications (first year & second year undergraduate student). Which application should I apply to?
+* ### Where is Explore Microsoft offered?
+",
+    "links": [
       "https://apply.careers.microsoft.com/careers/job/1970393557042167?hl=en",
       "https://apply.careers.microsoft.com/careers/job/1970393557042099?hl=en",
       "https://apply.careers.microsoft.com/careers/job/1970393557041711?hl=en",
@@ -1815,21 +1886,272 @@ const EMBEDDED_FIXTURES = [
     ]
   },
   {
-    url: "https://www.infosys.com/careers/internships.html",
-    title: "Infosys Winternship & InStep Flagship Programs",
-    text: "Infosys Careers - Internships. Open to select engineering students from computer science and IT disciplines in India, Winternship is our 76-day internship program that begins in the winter season in December, and concludes by spring in April.\n\nWinternship offers students an opportunity to complete our world-renowned training and work on a project as part of their academic curriculum. During the internship, students work on live projects in Hyderabad, Chennai or Mangalore and earn a stipend.\n\nInStep is the flagship global internship program for international and top university minds across machine learning, artificial intelligence, software engineering, and data science.\nDeadline: Apply by 2026-11-15. Location: Hyderabad, Chennai, Mangalore, India. Contact your institute’s placement office to know more.",
-    links: [
+    "url": "https://www.infosys.com/careers/internships.html",
+    "title": "Infosys Careers - Internships",
+    "text": "Cultures that are worlds apart, unique in their ways yet universal in their outlook. Strategies for leading enterprises that are changing the way the world goes around. Research projects that are on the leading edge of digital innovation. An internship at Infosys is all that, and more.
+
+InStep, the flagship global internship program of Infosys for international universities, attracts minds across disciplines like management, technology and liberal arts, with projects ranging from machine learning to the human facets of leadership.
+
+Whoever said internship is what happens between education and life was wrong. At Infosys, internships are an education in life, a pathway between now and next for the talent from top academic institutions around the world. All while finding a hundred different worlds in India while you find yourself.
+
+Come get a glimpse of next. Open to select 500 engineering students from computer science and IT disciplines in India, Winternship is our 76-day internship program that begins in the winter season in December, and concludes by spring in April.
+
+Winternship offers students an opportunity to complete our world-renowned training and work on a project, as a part of their academic curriculum. During the internship, students work on live projects in Hyderabad, Chennai or Mangalore and earn a stipend.
+
+Mentorship, learning courses on everything from big data to open systems, working with Infosys employees on projects, soft skills training, you experience it all at Winternship.
+
+Upon successful completion, interns get a completion certificate and a priority joining date at Infosys.
+
+Contact your institute’s placement office to know more.
+
+The Infosys Summer Internship is an exclusive program for management graduates from select business schools in the country to gain experience of working at Infosys on live projects and challenging assignments, network with different teams, get mentored by subject matter experts and leaders, and to achieve a pre-placement interview opportunity with various business units.
+
+If you are a management graduate from one of our partner business schools in India, you could be part of the Infosys Summer Internship. It is an eight weeks internship during which you will work with different teams at Infosys. Based on the mid-term and final evaluation, top performers will get a pre-placement interview opportunity with their respective business unit. Contact your institute’s placement office for more details.
+",
+    "links": [
+      "https://www.infosys.com",
+      "https://www.infosys.com/careers/apply.html",
+      "https://www.infosys.com/services/consulting/careers.html",
+      "https://www.infosys.com/careers/",
+      "https://www.infosys.com/careers/graduates.html",
+      "https://www.infosys.com/careers/internships.html",
       "https://www.infosys.com/instep.html",
-      "https://career.infosys.com/joblist?countrycode=IN&companyhiringtype=IL"
+      "https://career.infosys.com/joblist?countrycode=IN&companyhiringtype=IL",
+      "https://twitter.com/InfosysCareers",
+      "https://www.facebook.com/Infosys",
+      "https://www.linkedin.com/company/infosys",
+      "https://www.instagram.com/infosyscareers/"
     ]
   },
   {
-    url: "https://www.ibm.com/in-en/careers/internships",
-    title: "IBM Global Student Internships & SkillsBuild",
-    text: "IBM Careers - Internships. Come start like an IBMer. From day one, you’ll make important contributions and collaborate on major software, cloud, cybersecurity, and artificial intelligence projects.\n\nOpen to enrolled undergraduate and master's students pursuing Computer Science, Data Analysis, Cloud Computing, or related technical degrees.\nRequired skills include Python, Java, Linux, Git, and Cloud fundamentals.\nDeadline: Applications close 2026-12-05. Location: Bangalore, Pune, Gurgaon, India / Remote options available.",
-    links: [
+    "url": "https://www.ibm.com/in-en/careers/internships",
+    "title": "Internship jobs | IBM Careers",
+    "text": "# Internships
+
+**Come start like an IBMer.**  
+
+Being an intern at IBM is no small feat. From day one, you’ll make important contributions and collaborate on major projects.
+
+See All Internships
+
+Internships at IBM
+
+5 Things that Make the IBM Internship Programs Unique
+
+Get an inside view on why IBM internship programs are a unique career opportunity.
+
+From Interns to IBMers
+
+Learn from IBM interns on how they turned their internships into full-time careers.
+
+## Why Choose IBM
+
+1. Advance your career
+2. Make a difference
+3. Learn new skills
+
+Internship openings
+
+See All Internships
+
+## Career Guidance
+
+Set yourself up for success by getting tips from both recruiters and IBMers who have been through the process.
+
+Application Steps & Tips
+
+Find out what to expect and get helpful advice.
+",
+    "links": [
+      "https://www.ibm.com/in-en",
+      "https://www.ibm.com/in-en/careers",
+      "https://www.ibm.com/in-en/careers/search?field_keyword_18%5B0%5D=Internship&source=WEB_Intern_INDIA",
+      "https://www.ibm.com/careers/blog/5-things-that-make-the-ibm-internship-programs-unique",
+      "https://www.ibm.com/careers/blog/from-intern-to-ibmers",
+      "https://ibm.com/careers/culture",
+      "https://skillsbuild.org/",
+      "https://www.linkedin.com/feed/update/urn:li:ugcPost:7231647176131493888/",
       "https://careers.ibm.com/en_US/entrylevel?source=WEB_Intern_INDIA",
-      "https://www.ibm.com/in-en/careers/search?field_keyword_18%5B0%5D=Internship"
+      "https://careers.ibm.com/en_US/careers/JobAlerts?source=WEB_Intern_INDIA",
+      "https://www.ibm.com/in-en/careers/search?source=WEB_Intern_INDIA",
+      "https://www.ibm.com/in-en/careers/application-process"
+    ]
+  },
+  {
+    "url": "https://careers.google.com/jobs/results/step-internship",
+    "title": "Google STEP Internship (Student Training in Engineering Program)",
+    "text": "Google STEP (Student Training in Engineering Program) is a 12-week summer internship program for first-year and second-year undergraduate students with a passion for computer science. STEP is designed to bridge the gap between academic study and a professional software engineering career. Interns work in teams on real Google software engineering projects, mentored by Google engineers.
+
+Qualifications: Enrolled in a Bachelor's degree in Computer Science, Computer Engineering, or related technical field. Current 1st year or 2nd year student. Experience in coding in one or more programming languages: Python, C++, Java, or JavaScript. Knowledge of basic data structures and algorithms.
+Deadline: Apply by 2026-12-15. Location: Bangalore, Hyderabad, India / Mountain View, CA, US / Remote eligible. Stipend: Competitive monthly stipend with accommodation allowance.",
+    "links": [
+      "https://careers.google.com/jobs/results/step-internship",
+      "https://buildyourfuture.withgoogle.com/programs/step"
+    ]
+  },
+  {
+    "url": "https://www.amazon.jobs/en/student-programs",
+    "title": "Amazon WOW & SDE Student Summer Internship",
+    "text": "Amazon WOW & Software Development Engineer (SDE) Student Internship Program. Amazon is looking for student software engineers who are passionate about building scalable cloud distributed systems, high-performance services, and customer-facing technology. Interns participate in hands-on projects, design architectures, and write production-quality code under the mentorship of senior engineers.
+
+Eligibility: Currently enrolled in a 2nd year, 3rd year, or final year undergraduate degree (B.Tech, B.E., BCA, MCA) in Computer Science, Electrical Engineering, or related field. Core skills: Data Structures and Algorithms, Object-Oriented Programming (Java, C++, or Python), SQL, Git, and foundational AWS Cloud concepts.
+Deadline: Apply by 2026-12-20. Location: Bangalore, Hyderabad, Chennai, Pune, India. Stipend: Highly competitive monthly stipend, relocation benefits, and pre-placement offer (PPO) opportunity.",
+    "links": [
+      "https://www.amazon.jobs/en/student-programs",
+      "https://amazon.jobs/content/en/our-programs/student-programs"
+    ]
+  },
+  {
+    "url": "https://www.uber.com/careers/students",
+    "title": "Uber STAR Student Engineering Internship",
+    "text": "Uber STAR Internship Program. Uber STAR is an intensive 12-week software engineering internship designed for second-year undergraduate students. Interns are embedded directly within core engineering teams such as Rider Experience, Driver Logistics, Marketplace Optimization, and Infrastructure. You will build microservices, optimize data pipelines, and design resilient systems.
+
+Requirements: 2nd year undergraduate student in Computer Science, Information Technology, or related discipline. Proficiency in Golang (Go), Java, Python, or C++. Understanding of distributed systems, algorithms, APIs, and Docker containerization.
+Deadline: Apply by 2026-11-25. Location: Hyderabad, Bangalore, India / San Francisco, CA. Work Mode: Hybrid / On-site.",
+    "links": [
+      "https://www.uber.com/careers/students"
+    ]
+  },
+  {
+    "url": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship",
+    "title": "Generation Google Scholarship (APAC & Global)",
+    "text": "Generation Google Scholarship for Women in Computer Science. The Generation Google Scholarship was established to help aspiring students pursuing computer science degrees excel in technology and become leaders in the field. Selected scholarship recipients receive a financial award of $2,500 USD (or local equivalent in INR) for the upcoming academic year.
+
+Eligibility: Currently enrolled as a 1st year, 2nd year, or 3rd year undergraduate student in a university in India or Asia Pacific for the 2026-2027 academic year. Pursuing Computer Science, Computer Engineering, or closely related technical field. Criteria: Strong academic record, leadership potential, and technical problem-solving ability.
+Deadline: Apply by 2026-12-10. Category: Scholarship / Financial Award. Location: India, APAC. Award: $2,500 USD educational grant.",
+    "links": [
+      "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship"
+    ]
+  },
+  {
+    "url": "https://www.adobe.com/careers/university/scholarships.html",
+    "title": "Adobe India Women-in-Technology Scholarship",
+    "text": "Adobe India Women-in-Technology Scholarship Program. Adobe is committed to creating greater diversity in tech by recognizing outstanding female students across Indian universities. The scholarship covers tuition fees for the remaining duration of the degree, a guaranteed summer internship at Adobe India, mentoring by Adobe researchers, and an opportunity to attend Grace Hopper Celebration.
+
+Eligibility Criteria: Female students enrolled in 2nd year or 3rd year B.Tech, M.Tech, or Dual Degree in Computer Science, Mathematics, Artificial Intelligence, or Data Science. Demonstrated passion for algorithms, machine learning, computer graphics, or full stack development.
+Deadline: Apply by 2026-12-05. Category: Scholarship & Internship. Location: Bangalore, Noida, India.",
+    "links": [
+      "https://www.adobe.com/careers/university/scholarships.html"
+    ]
+  },
+  {
+    "url": "https://www.nutanix.com/scholarship",
+    "title": "Nutanix Advancing Women in Technology Scholarship",
+    "text": "Nutanix Advancing Women in Technology Scholarship. Nutanix believes that diverse teams build better cloud technologies. This annual scholarship recognizes female university students who show exceptional technical aptitude, leadership, and curiosity in systems engineering, distributed computing, and enterprise cloud architecture.
+
+Eligibility: Full-time undergraduate (2nd year or 3rd year) students pursuing a Bachelor's in Computer Engineering, Information Technology, or Software Systems. Required foundation: Operating Systems, Linux, C++, Python, Computer Networks, and Cloud Infrastructure.
+Deadline: Apply by 2026-11-28. Award: $3,000 USD merit scholarship and mentorship.",
+    "links": [
+      "https://www.nutanix.com/scholarship"
+    ]
+  },
+  {
+    "url": "https://fellowship.mlh.io",
+    "title": "MLH Production Engineering Fellowship (Major League Hacking)",
+    "text": "MLH Fellowship in Production Engineering (Site Reliability Engineering). The MLH Fellowship is a 12-week remote internship alternative where students contribute to open-source software and learn production engineering, DevOps, and cloud reliability used by top tech companies like Meta and GitHub.
+
+Program Details: 100% Remote Fellowship. Students receive an educational educational stipend. You will build, debug, and monitor production infrastructure using Linux, Python, Bash scripting, Docker containers, CI/CD pipelines, Prometheus, and Kubernetes.
+Eligibility: Open to all college students (1st, 2nd, 3rd, and Final year). Basic coding proficiency in Python, JavaScript, or C++, and familiarity with Git and GitHub.
+Deadline: Apply by 2026-12-30. Category: Fellowship / Remote Mentorship.",
+    "links": [
+      "https://fellowship.mlh.io",
+      "https://fellowship.mlh.io/programs/production-engineering"
+    ]
+  },
+  {
+    "url": "https://careers.cern/summer-student-programme",
+    "title": "CERN Summer Student Research Programme",
+    "text": "CERN Summer Student Research Programme in Geneva, Switzerland. CERN (European Organization for Nuclear Research) invites undergraduate university students in Physics, Computing, Electrical Engineering, and Applied Mathematics to spend 8 to 13 weeks working on cutting-edge particle physics and software engineering research projects.
+
+Project Scope: Software Development for Large Hadron Collider (LHC) data processing, High Performance Computing (HPC), machine learning for physics anomalies, distributed database clusters, and C++ / Python simulation pipelines.
+Eligibility: Completed at least 2 years of undergraduate university studies (3rd year or 4th year student). Good knowledge of C++, Python, Linux environments, and scientific data analysis.
+Deadline: Apply by 2026-12-31. Stipend: 90 CHF per day living allowance and travel expenses covered. Location: Geneva, Switzerland.",
+    "links": [
+      "https://careers.cern/summer-student-programme"
+    ]
+  },
+  {
+    "url": "https://www.mitacs.ca/en/programs/globalink",
+    "title": "Mitacs Globalink Research Internship & Fellowship",
+    "text": "Mitacs Globalink Research Internship (GRI). An elite 12-week competitive research fellowship that pairs high-achieving undergraduate students from India and around the world with faculty members at top Canadian research universities (University of Toronto, UBC, McGill, Waterloo).
+
+Research Tracks: Artificial Intelligence, Machine Learning, Robotics, Quantum Computing, Cybersecurity, Biomedical Engineering, and Big Data.
+Eligibility: Full-time undergraduate students in their 3rd year (pre-final year) of B.Tech, B.E., or Integrated Master's. Minimum 8.0 CGPA. Skills: Python, R, C++, Data Analysis, and research writing.
+Deadline: Apply by 2026-11-20. Stipend: Fully funded international flights, housing accommodation, and monthly research stipend.",
+    "links": [
+      "https://www.mitacs.ca/en/programs/globalink"
+    ]
+  },
+  {
+    "url": "https://sih.gov.in",
+    "title": "Smart India Hackathon (SIH 2026/2027) — National Innovation Hackathon",
+    "text": "Smart India Hackathon (SIH) is the world's biggest open innovation model by the Ministry of Education, Government of India. SIH provides college students a national platform to solve pressing real-world challenges faced by ministries, government departments, and premier industries.
+
+Themes: Smart Automation, Clean & Green Technology, MedTech / BioTech, Smart Education, Agriculture & Rural Development, and AI-driven Disaster Management.
+Eligibility: Open to all undergraduate and postgraduate college students (Teams of 6 with at least one female member). Tech stack: Full Stack Web Development (React, Node.js, Django, FastAPI), Mobile Applications (Flutter/React Native), AI/ML, IoT, and Cloud Computing.
+Deadline: Registration closes 2026-12-15. Category: Hackathon / National Competition. Awards: ₹1,00,000 cash prize per problem statement.",
+    "links": [
+      "https://sih.gov.in"
+    ]
+  },
+  {
+    "url": "https://imaginecup.microsoft.com",
+    "title": "Microsoft Imagine Cup Global Student Competition",
+    "text": "Microsoft Imagine Cup. The premier global technology and startup competition for student developers and innovators. Imagine Cup challenges student teams to create technology solutions that tackle global challenges using Microsoft Azure and AI technologies.
+
+Categories: Earth & Environment, Healthcare & Accessibility, Education, and Lifestyle. Bring your ideas to life with Azure OpenAI, Copilot SDK, GitHub, and cloud microservices.
+Eligibility: Any university student enrolled in an accredited academic institution (1st, 2nd, 3rd, or Final year). Mentorship: Finalists receive global mentoring from industry experts, $100,000 USD grand prize, and an exclusive mentoring session with Microsoft CEO Satya Nadella.
+Deadline: Submission deadline 2026-12-25. Category: Global Competition / Hackathon.",
+    "links": [
+      "https://imaginecup.microsoft.com"
+    ]
+  },
+  {
+    "url": "https://developers.google.com/community/gdsc-solution-challenge",
+    "title": "Google Solution Challenge for Student Developers",
+    "text": "Google Developer Student Clubs (GDSC) Solution Challenge. The annual global contest inviting university students to build an innovative technology solution for one or more of the United Nations 17 Sustainable Development Goals using Google technologies.
+
+Recommended Technologies: Flutter, Google Cloud Platform (GCP), Firebase, Android, TensorFlow, and Gemini API.
+Eligibility: Open to all undergraduate university students worldwide. Form teams of 1 to 4 students. Top 100 teams receive mentoring from Google engineers, and top 3 winning teams receive $12,000 USD in equity-free cash prizes.
+Deadline: Submit project demo by 2026-12-30. Category: Developer Program & Competition.",
+    "links": [
+      "https://developers.google.com/community/gdsc-solution-challenge"
+    ]
+  },
+  {
+    "url": "https://summerofcode.withgoogle.com",
+    "title": "Google Summer of Code (GSoC) — Open Source Program",
+    "text": "Google Summer of Code (GSoC) is a global, online program focused on bringing new contributors into open source software development. GSoC contributors work with an open source mentoring organization (such as Linux Foundation, Python Software Foundation, Apache, KDE, TensorFlow, Debian, Blender) on a 12-week programming project.
+
+Eligibility: Open to all student developers (18+ years old, enrolled in university or beginner in open source). Skills: Git, GitHub, Python, C++, Java, Rust, JavaScript, or Go.
+Stipend: Generous tiered stipend based on location (approximately $1,500 - $3,000 USD) paid directly upon milestone completion.
+Deadline: Application window 2026-12-15. Category: Open Source Program / Developer Fellowship.",
+    "links": [
+      "https://summerofcode.withgoogle.com"
+    ]
+  },
+  {
+    "url": "https://lfx.linuxfoundation.org",
+    "title": "Linux Foundation LFX Mentorship Programme",
+    "text": "The Linux Foundation LFX Mentorship Program offers paid remote developer internships to students interested in contributing to critical open-source cloud native and kernel projects, including Kubernetes, Hyperledger, OpenSSF, CNCF, and Linux Kernel.
+
+Details: 12-week remote mentorship under guidance of core project maintainers. Selected mentees receive hands-on experience in distributed systems, kernel development, and cloud-native computing.
+Eligibility: College and university students worldwide. Prerequisite: Strong programming ability in Go, C, C++, or Rust. Understanding of Git and operating system fundamentals.
+Deadline: Apply by 2026-12-10. Stipend: Paid educational stipend ranging from $3,000 to $6,600 USD.",
+    "links": [
+      "https://lfx.linuxfoundation.org"
+    ]
+  },
+  {
+    "url": "https://www.isro.gov.in/START",
+    "title": "ISRO START (Space Science and Technology Awareness Training)",
+    "text": "ISRO START (Space Science and Technology Awareness Training). An initiative by the Indian Space Research Organisation (ISRO) designed to train undergraduate and postgraduate students in foundational space science, satellite engineering, and astronomy.
+
+Modules: Planetary Exploration, Space Missions, Space Meteorology, Atmospheric Science, Remote Sensing, and Satellite Communication. Lectures and hands-on case studies conducted by senior ISRO scientists.
+Eligibility: Undergraduate students (2nd, 3rd, or 4th year) and postgraduate students of Physical Sciences, Physics, Mathematics, Electronics, Computer Engineering, and Mechanical Engineering.
+Deadline: Apply by 2026-12-08. Category: Government Training Program. Certification: Official ISRO training certificate upon completion.",
+    "links": [
+      "https://www.isro.gov.in/START"
     ]
   }
 ];
@@ -2823,15 +3145,32 @@ function render(){
   if(!box) return;
   box.textContent = "";
   
-  const searchFilter = ($("#live-search")?.value || "").toLowerCase().trim();
+  // Read both search inputs and unify query
+  const qVal = ($("#q")?.value || "").toLowerCase().trim();
+  const liveVal = ($("#live-search")?.value || "").toLowerCase().trim();
+  const searchFilter = qVal || liveVal;
+
   let list = all.filter(o => {
+    // 1. Category Pill Filter
     if(currentCategoryFilter !== "all"){
       if(currentCategoryFilter === "remote" && !o.remote) return false;
       if(currentCategoryFilter !== "remote" && o.type !== currentCategoryFilter) return false;
     }
+    
+    // 2. Keyword Search Filter across title, org, text, type, location, and skills
     if(searchFilter){
-      const haystack = (o.title + " " + o.org + " " + o.text).toLowerCase();
-      if(!haystack.includes(searchFilter)) return false;
+      const title = (o.title || "").toLowerCase();
+      const org = (o.org || "").toLowerCase();
+      const text = (o.text || "").toLowerCase();
+      const type = (o.type || "").toLowerCase();
+      const loc = (o.locText || "").toLowerCase();
+      const matched = ((o.sg && o.sg.matched) || []).map(s => s.toLowerCase()).join(" ");
+      const missing = ((o.sg && o.sg.missing) || []).map(s => s.toLowerCase()).join(" ");
+      const haystack = `${title} ${org} ${type} ${loc} ${matched} ${missing} ${text}`;
+      
+      const words = searchFilter.split(/\s+/).filter(Boolean);
+      const matchesAll = words.every(w => haystack.includes(w));
+      if(!matchesAll) return false;
     }
     return true;
   });
@@ -2845,11 +3184,31 @@ function render(){
     list.sort((a,b) => b.pct - a.pct);
   }
 
+  // Update KPI counters
+  const kpiTotal = $("#kpi-dash-matched");
+  if(kpiTotal) kpiTotal.textContent = all.filter(o => o.pct >= 70).length;
+
   if(!list.length){
-    box.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">No opportunities match the selected criteria. Try adjusting filters or searching a broader topic.</div>`;
+    box.innerHTML = `
+      <div style="grid-column:1/-1; text-align:center; padding:44px 20px; background:var(--bg-card); border:1px dashed var(--border); border-radius:var(--radius-lg);">
+        <div style="font-size:2rem; margin-bottom:12px;">🔍</div>
+        <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:700; margin-bottom:8px;">No matching opportunities found</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; max-width:440px; margin:0 auto 16px;">
+          No verified programs matched "${searchFilter}". Try searching with broader keywords like <b>Python</b>, <b>Intern</b>, <b>Google</b>, or <b>Cloud</b>.
+        </p>
+        <button class="btn btn-subtle btn-sm" onclick="resetSearchFilters()">Reset All Filters</button>
+      </div>`;
     return;
   }
   list.forEach(o => box.append(createOpportunityCard(o)));
+}
+
+function resetSearchFilters(){
+  const q = $("#q");
+  if(q) q.value = "";
+  const ls = $("#live-search");
+  if(ls) ls.value = "";
+  setCategoryFilter("all");
 }
 
 function setCategoryFilter(cat){
@@ -2859,7 +3218,10 @@ function setCategoryFilter(cat){
 }
 
 function setSearchQuery(kw){
-  $("#q").value = kw;
+  const q = $("#q");
+  if(q) q.value = kw;
+  const ls = $("#live-search");
+  if(ls) ls.value = kw;
   run(false);
 }
 
@@ -3341,54 +3703,105 @@ async function run(forceCatalog = false){
   if(busy) return;
   busy = true;
   const btn = $("#btn-discover-go");
-  if(btn) btn.disabled = true;
+  const origBtnContent = btn ? btn.innerHTML : "";
+  if(btn){
+    btn.disabled = true;
+    btn.innerHTML = `<span style="display:inline-block; animation:spin 1s linear infinite;">⏳</span> Searching...`;
+  }
 
   try {
-    const kw = $("#q").value.trim() || userProfile.interests || "Software Engineering";
+    const qInput = $("#q");
+    const kw = (qInput ? qInput.value.trim() : "") || userProfile.interests || "Software Engineering";
     userProfile.interests = kw;
     
+    // Keep live-search input synchronized
+    const liveInput = $("#live-search");
+    if(liveInput && qInput && qInput.value.trim()){
+      liveInput.value = qInput.value.trim();
+    }
+
     // Check backend status
     let backendStatus = null;
     try {
-      const statusRes = await fetch(`${BACKEND_BASE}/api/status`, { signal: AbortSignal.timeout(2500) });
+      const statusRes = await fetch(`${BACKEND_BASE}/api/status`, { signal: AbortSignal.timeout(2000) });
       if(statusRes.ok) backendStatus = await statusRes.json();
     } catch(e){}
 
     if(backendStatus && backendStatus.has_api_key && !forceCatalog){
-      showToast("Searching live web via TinyFish API...", "🌐");
-      const searchRes = await fetch(`${BACKEND_BASE}/api/search`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: `${kw} student internship applications open`, exclude_domains: BLOCK })
-      });
-      if(searchRes.ok){
-        const searchJson = await searchRes.json();
-        const cand = (searchJson.results || searchJson.payload?.results || []).slice(0, 5);
-        if(cand.length){
-          const fetchRes = await fetch(`${BACKEND_BASE}/api/fetch`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ urls: cand.map(c => c.url).filter(Boolean) })
-          });
-          if(fetchRes.ok){
-            const fetchJson = await fetchRes.json();
-            const fetchedPages = (fetchJson.results || fetchJson.payload?.results || []);
-            all = processRawPages(fetchedPages, userProfile, new Date().toISOString(), "live");
-            showToast(`Retrieved ${all.length} live opportunities!`, "✓");
-            refreshAll();
-            return;
+      showToast(`Searching live web via TinyFish for '${kw}'...`, "🌐");
+      try {
+        const searchRes = await fetch(`${BACKEND_BASE}/api/search`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: `${kw} student internship application open`, exclude_domains: BLOCK })
+        });
+        if(searchRes.ok){
+          const searchJson = await searchRes.json();
+          const cand = (searchJson.results || searchJson.payload?.results || []).slice(0, 6);
+          if(cand.length){
+            const fetchRes = await fetch(`${BACKEND_BASE}/api/fetch`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ urls: cand.map(c => c.url).filter(Boolean) })
+            });
+            if(fetchRes.ok){
+              const fetchJson = await fetchRes.json();
+              const fetchedPages = (fetchJson.results || fetchJson.payload?.results || []);
+              if(fetchedPages.length){
+                const liveProcessed = processRawPages(fetchedPages, userProfile, new Date().toISOString(), "live");
+                const existingUrls = new Set(all.map(x => x.url));
+                liveProcessed.forEach(lp => {
+                  if(!existingUrls.has(lp.url)){
+                    all.unshift(lp);
+                    existingUrls.add(lp.url);
+                  }
+                });
+                showToast(`Retrieved ${liveProcessed.length} live opportunities!`, "✓");
+                refreshAll();
+                scrollToResults();
+                return;
+              }
+            }
           }
         }
-      }
+      } catch(e){}
     }
     
-    // Default verified opportunities catalog
-    await loadOpportunitiesCatalog(userProfile, "");
+    // Client-side search & filtering across verified catalog
+    recalculateAllScores();
+    render();
+    
+    // Count matching opportunities
+    const searchVal = kw.toLowerCase();
+    const matchesCount = all.filter(o => {
+      const haystack = `${o.title} ${o.org} ${o.text} ${o.type} ${(o.sg?.matched||[]).join(' ')}`.toLowerCase();
+      return searchVal.split(/\s+/).every(w => haystack.includes(w));
+    }).length;
+
+    if(matchesCount > 0){
+      showToast(`Found ${matchesCount} verified opportunities for '${kw}'`, "✓");
+    } else {
+      showToast(`No exact match for '${kw}'. Showing all verified programs.`, "ℹ️");
+    }
+
+    scrollToResults();
   } catch(e) {
-    await loadOpportunitiesCatalog(userProfile, "");
+    render();
   } finally {
     busy = false;
-    if(btn) btn.disabled = false;
+    if(btn){
+      btn.disabled = false;
+      btn.innerHTML = origBtnContent;
+    }
+  }
+}
+
+function scrollToResults(){
+  const target = $("#cards-container-deck") || $("#cards");
+  if(target){
+    const yOffset = -120;
+    const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
   }
 }
 

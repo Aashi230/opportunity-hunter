@@ -1021,4 +1021,9 @@ input:focus, select:focus, textarea:focus {
     font-size: 1.05rem;
   }
 }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 """

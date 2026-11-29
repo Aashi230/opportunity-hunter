@@ -239,7 +239,7 @@ def get_html_body():
       <!-- INPUT GROUP -->
       <div class="search-input-group">
         <div style="position:relative; flex:1;">
-          <input type="text" id="q" placeholder="Search by role or domain (e.g. Software Engineering, AI/ML, Data Science, Web Development)..." style="padding-left:42px; font-size:1rem; height:48px;">
+          <input type="text" id="q" placeholder="Search by role or domain (e.g. Software Engineering, Python, AI/ML, Scholarship, Google)..." style="padding-left:42px; font-size:1rem; height:48px;" oninput="render()" onkeydown="if(event.key === 'Enter'){ run(false); event.preventDefault(); }">
           <svg style="position:absolute; left:14px; top:15px; color:var(--text-dim);" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
         <button class="btn btn-primary" id="btn-discover-go" style="padding:0 24px; height:48px;" onclick="run(false)">
@@ -252,9 +252,13 @@ def get_html_body():
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
         <span style="font-size:0.78rem; font-weight:700; color:var(--text-dim);">Popular Tracks:</span>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Software Engineering')">Software Engineering</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Python')">Python</button>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('AI/ML')">AI / Machine Learning</button>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Data Science')">Data Science</button>
-        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Web Development')">Web Development</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Scholarship')">Scholarships</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Hackathon')">Hackathons</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Research')">Research</button>
+        <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Google')">Google</button>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Cloud Computing')">Cloud &amp; DevOps</button>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Cybersecurity')">Cybersecurity</button>
         <button type="button" class="btn btn-subtle btn-sm" onclick="setSearchQuery('Open Source')">Open Source</button>
@@ -300,7 +304,7 @@ def get_html_body():
         </div>
 
         <div style="display:flex; align-items:center; gap:12px;">
-          <input type="text" id="live-search" placeholder="Filter by keyword..." style="width:200px; padding:6px 12px; font-size:0.85rem;" oninput="render()">
+          <input type="text" id="live-search" placeholder="Filter by keyword..." style="width:200px; padding:6px 12px; font-size:0.85rem;" oninput="if($('#q')) $('#q').value = this.value; render();">
           <select id="sort" style="width:180px; padding:6px 12px; font-size:0.85rem;" onchange="render()">
             <option value="score">Sort: Highest Match</option>
             <option value="deadline">Sort: Earliest Deadline</option>
