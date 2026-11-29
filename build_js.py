@@ -41,6 +41,18 @@ function showToast(msg, icon = "✓"){
 /* VERIFIED PROGRAM FIXTURES (PRESERVED) */
 const EMBEDDED_FIXTURES = __FIXTURES_JSON__;
 
+const SYN = {
+  "ai/ml": ["machine learning","artificial intelligence","deep learning","ai","ml","nlp"],
+  "ai": ["artificial intelligence","machine learning","ai","ml"],
+  "data science": ["data science","data analysis","analytics","data scientist","machine learning"],
+  "software engineering": ["software engineering","software engineer","software development","backend","frontend","developer"],
+  "web development": ["web","frontend","front-end","backend","full stack","javascript","react"],
+  "cybersecurity": ["cybersecurity","security","infosec","penetration","cyber"],
+  "cloud computing": ["cloud","aws","azure","devops"],
+  "mobile development": ["android","ios","mobile","flutter"],
+  "open source": ["open source","google summer of code","gsoc","outreach"]
+};
+
 const AGG = ["internshala","unstop","indeed","linkedin","glassdoor","prosple","letsintern","naukri","shine.com","wellfound","github.com","scholarships.com","buddy4study","simplyhired","ziprecruiter","monster","fresherworld"];
 const BLOCK = "instagram.com,facebook.com,youtube.com,quora.com,reddit.com,pinterest.com,twitter.com,x.com,tiktok.com";
 const MON = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
@@ -78,7 +90,9 @@ let savedOpportunities = {};
 let recentActivity = [];
 
 /* BACKEND BASE */
-const BACKEND_BASE = (window.location.protocol.startsWith("http")) ? window.location.origin : "http://127.0.0.1:5000";
+/* BACKEND BASE (DETECT STATIC GITHUB PAGES VS LOCAL SERVER) */
+const IS_STATIC_HOST = window.location.hostname.includes("github.io") || window.location.protocol === "file:";
+const BACKEND_BASE = IS_STATIC_HOST ? null : ((window.location.protocol.startsWith("http")) ? window.location.origin : "http://127.0.0.1:5000");
 
 /* LOCAL STORAGE WRAPPER */
 const LSX = {
@@ -690,7 +704,8 @@ async function saveProfileFromTab(){
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userProfile)
     });
-  } catch(e){}
+    } catch(e){}
+  }
 
   // Recalculate transparent match scores across all loaded opportunities
   recalculateAllScores();
@@ -744,7 +759,8 @@ async function saveProfileFromModal(){
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userProfile)
     });
-  } catch(e){}
+    } catch(e){}
+  }
 
   closeProfileModal();
   recalculateAllScores();
@@ -1166,13 +1182,15 @@ async function moveAppStage(appId, newStage){
   if(app){
     app.stage = newStage;
     LSX.set("oh:applications", applications);
-    try {
-      await fetch(`${BACKEND_BASE}/api/applications`, {
+    if(BACKEND_BASE){
+      try {
+        await fetch(`${BACKEND_BASE}/api/applications`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(app)
       });
-    } catch(e){}
+      } catch(e){}
+    }
     showToast(`Moved to ${newStage.toUpperCase()}`, "✓");
     renderTracker();
     renderDashboard();
@@ -1182,9 +1200,11 @@ async function moveAppStage(appId, newStage){
 async function deleteApplication(appId){
   applications = applications.filter(a => a.id !== appId);
   LSX.set("oh:applications", applications);
-  try {
-    await fetch(`${BACKEND_BASE}/api/applications?id=${appId}`, { method: "DELETE" });
-  } catch(e){}
+  if(BACKEND_BASE){
+    try {
+      await fetch(`${BACKEND_BASE}/api/applications?id=${appId}`, { method: "DELETE" });
+    } catch(e){}
+  }
   showToast("Application removed from tracker.", "✓");
   renderTracker();
   renderDashboard();
@@ -1695,6 +1715,12 @@ async function probeBackendStatus(){
   const txt = $("#srv-text");
   if(!dot || !txt) return;
 
+  if(!BACKEND_BASE){
+    dot.className = "status-dot live";
+    txt.textContent = "Verified Catalog (18 Programs Active)";
+    return;
+  }
+
   try {
     const res = await fetch(`${BACKEND_BASE}/api/status`, { signal: AbortSignal.timeout(2500) });
     if(res.ok){
@@ -1736,20 +1762,22 @@ window.addEventListener("DOMContentLoaded", async () => {
   if(Array.isArray(sa)) applications = sa;
 
   // Sync with backend if available
-  try {
-    const pRes = await fetch(`${BACKEND_BASE}/api/profile`);
-    if(pRes.ok){
-      const pData = await pRes.json();
-      if(pData.profile) userProfile = { ...userProfile, ...pData.profile };
-    }
-    const aRes = await fetch(`${BACKEND_BASE}/api/applications`);
-    if(aRes.ok){
-      const aData = await aRes.json();
-      if(Array.isArray(aData.applications) && aData.applications.length){
-        applications = aData.applications;
+  if(BACKEND_BASE){
+    try {
+      const pRes = await fetch(`${BACKEND_BASE}/api/profile`);
+      if(pRes.ok){
+        const pData = await pRes.json();
+        if(pData.profile) userProfile = { ...userProfile, ...pData.profile };
       }
-    }
-  } catch(e){}
+      const aRes = await fetch(`${BACKEND_BASE}/api/applications`);
+      if(aRes.ok){
+        const aData = await aRes.json();
+        if(Array.isArray(aData.applications) && aData.applications.length){
+          applications = aData.applications;
+        }
+      }
+    } catch(e){}
+  }
 
   probeBackendStatus();
   
